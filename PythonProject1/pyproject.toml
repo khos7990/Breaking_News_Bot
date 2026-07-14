@@ -2,4 +2,7 @@
 name = "pythonproject1"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.2",
+    "python-telegram-bot>=22.8",
+]
