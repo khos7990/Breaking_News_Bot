@@ -19,7 +19,6 @@ finnhub_client = finnhub.Client(api_key=os.getenv("FINNHUB"))
 
 def message_format(headline, date, source):
     return (
-        f"🚨 Breaking Forex News\n\n"
         f"📰 {headline}\n\n"
         f"🕒 {date}\n\n"
         f"🔗 Source: {source}"
@@ -36,7 +35,7 @@ def latest_call():
     if last_id < result['id']:
         last_id = result['id']
         date = datetime.fromtimestamp(result['datetime'], tz=ZoneInfo("America/New_York"))
-        message = message_format(result['headline'],date,result['source'])
+        message = message_format(result['headline'],str(date)[:19],result['source'])
         asyncio.run(send_alert(message))
 
 
