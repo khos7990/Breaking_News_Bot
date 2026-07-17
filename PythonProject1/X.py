@@ -5,7 +5,7 @@ from datetime import datetime
 from telegram_bot import send_alert
 import asyncio
 import time
-
+from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -17,6 +17,16 @@ last_id = 0
 
 finnhub_client = finnhub.Client(api_key=os.getenv("FINNHUB"))
 
+def message_format(headline, date, source):
+    return (
+        f"🚨 Breaking Forex News\n\n"
+        f"📰 {headline}\n\n"
+        f"🕒 {date}\n\n"
+        f"🔗 Source: {source}"
+    )
+
+
+
 
 def latest_call():
     global last_id
@@ -25,7 +35,9 @@ def latest_call():
     result = api_call[0]
     if last_id < result['id']:
         last_id = result['id']
-        asyncio.run(send_alert(result['headline']))
+        date = datetime.fromtimestamp(result['datetime'], tz=ZoneInfo("America/New_York"))
+        message = message_format(result['headline'],date,result['source'])
+        asyncio.run(send_alert(message))
 
 
 while True:
