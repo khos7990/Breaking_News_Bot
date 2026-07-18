@@ -7,4 +7,5 @@ dependencies = [
     "python-dotenv>=1.2.2",
     "python-telegram-bot>=22.8",
     "requests>=2.34.2",
+    "tzdata>=2026.3",
 ]
