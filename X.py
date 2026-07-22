@@ -17,7 +17,6 @@ last_id = 0
 
 
 
-
 finnhub_client = finnhub.Client(api_key=os.getenv("FINNHUB"))
 
 def message_format(headline, date, source):
@@ -34,8 +33,9 @@ def market_aux_api_call ():
     API_URL = f"{BaseUrl}countries=us&filter_entities=true&limit=10&published_after={date_parameter}&api_token={API_TOKEN}"
     response = requests.get(API_URL).json()
     response_new = (response['data'])
+    print(response_new)
     for article in response_new:
-        message = message_format(article['title'], article['published_at'], article['source'])
+        message = message_format(article['title'], article['published_at'], article['source'] + 'market-aux')
         asyncio.run(send_alert(message))
 
 
@@ -51,7 +51,7 @@ def latest_call():
         message = message_format(result['headline'],str(date)[:19],result['source'])
         asyncio.run(send_alert(message))
 
-counter = 0
+counter = 60
 while True:
     latest_call()
     if counter == 60:
